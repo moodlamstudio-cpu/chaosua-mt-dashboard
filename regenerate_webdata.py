@@ -32,7 +32,10 @@ SHIP_OUT = "shipto_data.json"
 SKU_WEEKLY_OUT = "sku_weekly_data.json"
 
 FISCAL_YEAR = 2026   # FISCAL year shown by the dashboard (unchanged)
-AS_OF_DATE = datetime.date.fromisoformat(os.environ["DASHBOARD_ASOF"]) if os.environ.get("DASHBOARD_ASOF") else datetime.date.today()
+# Rule (changed 2026-12-23 by Ice): by default NO cutoff - use the latest data in
+# the workbook, including advance-keyed bills dated after today. A cutoff is only
+# applied when DASHBOARD_ASOF=YYYY-MM-DD is set explicitly (historical rebuilds).
+AS_OF_DATE = datetime.date.fromisoformat(os.environ["DASHBOARD_ASOF"]) if os.environ.get("DASHBOARD_ASOF") else datetime.date.max
 
 def norm_channel(c):
     s = str(c).strip()
